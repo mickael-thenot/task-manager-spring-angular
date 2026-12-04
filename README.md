@@ -1,6 +1,6 @@
 # Task Manager — Spring Boot + Angular
 
-Application fullstack de gestion de tâches collaborative. Ce projet est développé dans le cadre de ma préparation au stage optionnel de 6 mois du deuxième semestre de M1 Informatique.
+Application fullstack de gestion de tâches collaborative.
 
 ## 🎯 Objectif
 
@@ -13,10 +13,10 @@ Construire une API REST robuste avec Spring Boot et une interface utilisateur mo
 - **Spring Boot 3.4.2**
 - **Spring Web** (API REST)
 - **Spring Data JPA** (accès aux données)
-- **Spring Security** (sécurité, à venir avec JWT)
+- **Spring Security** (sécurité, JWT à venir)
 - **PostgreSQL 16** (base de données)
 - **Springdoc OpenAPI (Swagger)** (documentation de l'API)
-- **JUnit 5 & Mockito** (tests unitaires, à venir)
+- **JUnit 5 & Mockito** (tests unitaires)
 - **Maven** (gestion des dépendances)
 
 ### Frontend (en cours de développement)
@@ -38,12 +38,26 @@ Le backend suit une architecture en couches classique (Layered Architecture) :
 - `service` : Logique métier.
 - `config` : Configuration de l'application (Sécurité, Swagger).
 
+## ✨ Fonctionnalités implémentées
+
+### Backend
+- ✅ **CRUD complet pour les Projets** (`GET`, `POST`, `PUT`, `DELETE`)
+- ✅ **CRUD complet pour les Tâches** (`GET`, `POST`, `PUT`, `DELETE`)
+- ✅ Gestion des erreurs (404 Not Found)
+- ✅ Validation des données (`@Valid`)
+- ✅ Tests unitaires (7 tests pour les services avec JUnit 5 et Mockito)
+- ✅ Documentation Swagger UI générée automatiquement
+
+### Frontend
+- ⏳ En cours d'initialisation...
+
 ## 🚀 Lancer le projet en local
 
 ### Prérequis
 - Java 21
 - Docker Desktop
 - Maven
+- Node.js & Angular CLI (pour le frontend)
 
 ### 1. Lancer la base de données (PostgreSQL)
 À la racine du projet, lancez :
