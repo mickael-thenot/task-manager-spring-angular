@@ -47,9 +47,15 @@ Le backend suit une architecture en couches classique (Layered Architecture) :
 - ✅ Validation des données (`@Valid`)
 - ✅ Tests unitaires (7 tests pour les services avec JUnit 5 et Mockito)
 - ✅ Documentation Swagger UI générée automatiquement
+- ✅ Configuration CORS pour autoriser les requêtes depuis Angular
 
-### Frontend
-- ⏳ En cours d'initialisation...
+### Frontend (Angular)
+- ✅ Initialisation du projet Angular
+- ✅ Création des modèles (Interfaces `Project`, `Task`)
+- ✅ Service `ProjectService` pour communiquer avec l'API REST
+- ✅ Affichage de la liste des projets avec récupération dynamique des données (HttpClient)
+- ⏳ Formulaire de création de projet (à venir)
+- ⏳ Authentification (JWT)
 
 ## 🚀 Lancer le projet en local
 
