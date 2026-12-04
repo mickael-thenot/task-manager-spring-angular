@@ -6,7 +6,9 @@ import com.thenot.taskmanager.entity.Project;
 import com.thenot.taskmanager.entity.User;
 import com.thenot.taskmanager.repository.ProjectRepository;
 import com.thenot.taskmanager.repository.UserRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -27,6 +29,11 @@ public class ProjectService {
                 .collect(Collectors.toList());
     }
 
+    public ProjectResponse getProjectById(Long id) {
+        Project project = projectRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Projet introuvable avec l'id : " + id));
+        return mapToResponse(project);
+    }
+
     public ProjectResponse createProject(CreateProjectRequest request, String username) {
         User owner = userRepository.findByUsername(username)
                 .orElseGet(() -> {
@@ -44,6 +51,23 @@ public class ProjectService {
 
         Project savedProject = projectRepository.save(project);
         return mapToResponse(savedProject);
+    }
+
+    public ProjectResponse updateProject(Long id, CreateProjectRequest request) {
+        Project project = projectRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Projet introuvable avec l'id : " + id));
+
+        project.setName(request.getName());
+        project.setDescription(request.getDescription());
+
+        Project updatedProject = projectRepository.save(project);
+        return mapToResponse(updatedProject);
+    }
+
+    public void deleteProject(Long id) {
+        if (!projectRepository.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Projet introuvable avec l'id : " + id);
+        }
+        projectRepository.deleteById(id);
     }
 
     private ProjectResponse mapToResponse(Project project) {
