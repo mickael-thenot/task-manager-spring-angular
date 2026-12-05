@@ -52,9 +52,11 @@ Le backend suit une architecture en couches classique (Layered Architecture) :
 ### Frontend (Angular)
 - ✅ Initialisation du projet Angular
 - ✅ Création des modèles (Interfaces `Project`, `Task`)
-- ✅ Service `ProjectService` pour communiquer avec l'API REST
+- ✅ Service `ProjectService` et `TaskService` pour communiquer avec l'API REST
 - ✅ Affichage de la liste des projets avec récupération dynamique des données (HttpClient)
 - ✅ **Formulaire de création de projet** (avec `ReactiveFormsModule` et validation)
+- ✅ **Affichage de la liste des tâches** avec badges de priorité et de statut
+- ✅ **Formulaire de création de tâche** (avec sélection du projet associé)
 - ⏳ Authentification (JWT)
 
 ## 🚀 Lancer le projet en local
