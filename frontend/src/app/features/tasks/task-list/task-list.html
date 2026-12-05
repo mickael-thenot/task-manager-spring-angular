@@ -1,0 +1,70 @@
+<div class="container">
+  <h2>Mes Tâches</h2>
+
+  <div class="form-container">
+    <h3>Créer une nouvelle tâche</h3>
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Titre *</label>
+        <input type="text" formControlName="title" placeholder="Ex: Corriger le bug de login">
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea formControlName="description" rows="2" placeholder="Détails de la tâche..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Statut</label>
+          <select formControlName="status">
+            <option value="TODO">À faire (TODO)</option>
+            <option value="IN_PROGRESS">En cours</option>
+            <option value="DONE">Terminé</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Priorité</label>
+          <select formControlName="priority">
+            <option value="LOW">Basse</option>
+            <option value="MEDIUM">Moyenne</option>
+            <option value="HIGH">Haute</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Projet associé *</label>
+        <select formControlName="projectId">
+          <option value="" disabled>Sélectionnez un projet</option>
+          <option *ngFor="let p of projects" [value]="p.id">{{ p.name }}</option>
+        </select>
+      </div>
+
+      <button type="submit" [disabled]="taskForm.invalid || isSubmitting">
+        {{ isSubmitting ? 'Création en cours...' : 'Créer la tâche' }}
+      </button>
+    </form>
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <ul class="task-list" *ngIf="tasks.length > 0; else noTasks">
+    <li *ngFor="let task of tasks">
+      <h3>{{ task.title }}</h3>
+      <p>{{ task.description }}</p>
+      <div class="task-meta">
+        <span class="badge priority-{{ task.priority.toLowerCase() }}">{{ task.priority }}</span>
+        <span class="badge status-{{ task.status.toLowerCase() }}">{{ task.status }}</span>
+        <small>Projet : {{ task.projectName }}</small>
+      </div>
+    </li>
+  </ul>
+
+  <ng-template #noTasks>
+    <p class="empty-message">Aucune tâche trouvée.</p>
+  </ng-template>
+</div>
