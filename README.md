@@ -3,6 +3,7 @@
 [![CI - Build and Test](https://github.com/mickael-thenot/task-manager-spring-angular/actions/workflows/ci.yml/badge.svg)](https://github.com/mickael-thenot/task-manager-spring-angular/actions/workflows/ci.yml)
 
 Application fullstack de gestion de tâches collaborative.
+
 ## 🎯 Objectif
 
 Construire une API REST robuste avec Spring Boot et une interface utilisateur moderne avec Angular, en respectant les bonnes pratiques de développement (tests unitaires, Docker, CI/CD).
@@ -20,13 +21,14 @@ Construire une API REST robuste avec Spring Boot et une interface utilisateur mo
 - **JUnit 5 & Mockito** (tests unitaires)
 - **Maven** (gestion des dépendances)
 
-### Frontend (en cours de développement)
+### Frontend (fonctionnel)
 - **Angular** (dernière version)
 - **TypeScript**
 - **RxJS** / **HttpClient**
 
 ### DevOps
 - **Docker** & **Docker Compose** (conteneurisation de la base de données et de l'application)
+- **GitHub Actions** (CI/CD : build et tests automatiques à chaque push)
 
 ## 🏗 Architecture du Backend
 
@@ -58,6 +60,7 @@ Le backend suit une architecture en couches classique (Layered Architecture) :
 - ✅ **Formulaire de création de projet** (avec `ReactiveFormsModule` et validation)
 - ✅ **Affichage de la liste des tâches** avec badges de priorité et de statut
 - ✅ **Formulaire de création de tâche** (avec sélection du projet associé)
+- ✅ **CI/CD** (GitHub Actions)
 - ⏳ Authentification (JWT)
 
 ## 🚀 Lancer le projet en local
