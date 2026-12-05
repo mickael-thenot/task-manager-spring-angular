@@ -1,7 +1,8 @@
 # Task Manager — Spring Boot + Angular
 
-Application fullstack de gestion de tâches collaborative.
+[![CI - Build and Test](https://github.com/mickael-thenot/task-manager-spring-angular/actions/workflows/ci.yml/badge.svg)](https://github.com/mickael-thenot/task-manager-spring-angular/actions/workflows/ci.yml)
 
+Application fullstack de gestion de tâches collaborative.
 ## 🎯 Objectif
 
 Construire une API REST robuste avec Spring Boot et une interface utilisateur moderne avec Angular, en respectant les bonnes pratiques de développement (tests unitaires, Docker, CI/CD).
