@@ -54,7 +54,7 @@ Le backend suit une architecture en couches classique (Layered Architecture) :
 - ✅ Création des modèles (Interfaces `Project`, `Task`)
 - ✅ Service `ProjectService` pour communiquer avec l'API REST
 - ✅ Affichage de la liste des projets avec récupération dynamique des données (HttpClient)
-- ⏳ Formulaire de création de projet (à venir)
+- ✅ **Formulaire de création de projet** (avec `ReactiveFormsModule` et validation)
 - ⏳ Authentification (JWT)
 
 ## 🚀 Lancer le projet en local
