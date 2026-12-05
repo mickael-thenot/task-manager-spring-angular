@@ -14,4 +14,8 @@ export class ProjectService {
   getProjects(): Observable<Project[]> {
     return this.http.get<Project[]>(this.apiUrl);
   }
+
+  createProject(project: { name: string, description: string }): Observable<Project> {
+    return this.http.post<Project>(this.apiUrl, project);
+  }
 }
