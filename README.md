@@ -27,7 +27,8 @@ Construire une API REST robuste avec Spring Boot et une interface utilisateur mo
 - **RxJS** / **HttpClient**
 
 ### DevOps
-- **Docker** & **Docker Compose** (conteneurisation de la base de données et de l'application)
+- **Docker** & **Docker Compose** (conteneurisation complète : Frontend, Backend, Base de données)
+- **Nginx** (serveur web pour le frontend en production)
 - **GitHub Actions** (CI/CD : build et tests automatiques à chaque push)
 
 ## 🏗 Architecture du Backend
@@ -61,17 +62,16 @@ Le backend suit une architecture en couches classique (Layered Architecture) :
 - ✅ **Affichage de la liste des tâches** avec badges de priorité et de statut
 - ✅ **Formulaire de création de tâche** (avec sélection du projet associé)
 - ✅ **CI/CD** (GitHub Actions)
+- ✅ **Dockerisation complète** (Frontend + Backend + DB)
 - ⏳ Authentification (JWT)
 
 ## 🚀 Lancer le projet en local
 
 ### Prérequis
-- Java 21
 - Docker Desktop
-- Maven
-- Node.js & Angular CLI (pour le frontend)
 
-### 1. Lancer la base de données (PostgreSQL)
+### Lancer l'application complète (Frontend + Backend + Base de données)
+
 À la racine du projet, lancez :
 ```bash
-docker compose up -d
+docker compose up -d --build
